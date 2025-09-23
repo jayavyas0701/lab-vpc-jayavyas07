@@ -2,8 +2,9 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 5.46.0"
+      version = "~> 6.0"
     }
+
   }
 
   required_version = ">= 1.2.0"
@@ -32,6 +33,18 @@ module "vpc" {
   enable_nat_gateway = true
 }
 
+### Creating lab-storage module
+module "Portfolio" {
+  source = "./cmpe281-storage"
+}
+
+
+
 output "vpc-id" {
     value=module.vpc.vpc_id
 }
+
+
+
+
+
